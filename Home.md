@@ -96,13 +96,13 @@ For maven og tilsvarende prosjekter lastes byggefilene inn i en modell som har e
 
 Videre så har alle byggesystemer en basis i bunn som er generisk og delt mellom de, de kan uttrykkes som avhengigheter slik de er gjort i make (byggesystemet for C programmer)
 
-> target : prerequiste1 prerequisite2 prerequisite3 ... prerequisiten
->      kommandolinje for å bygge target
+``` target : prerequiste1 prerequisite2 prerequisite3 ... prerequisiten
+      kommandolinje for å bygge target```
 
 For å bygge en exe-fil så kan da dette være
 
-> test.exe : test.c
->   gcc -o test.exe test.c
+``` test.exe : test.c
+   gcc -o test.exe test.c```
    
 Så kan en skrive make test.exe for å bygge. Enkelt og greit.
 
