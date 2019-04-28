@@ -2,7 +2,7 @@
 
 # Oversikt
 
-Dette er en implmentasjon av et utviklingsmiljø for eget bruk, i første omgang for utvikling av systemsoftware og fullstack-applikasjoner. Det er ment å kunnes støtte så mange programmeringsspråk og teknologier som en ønsker, men i føsrste omgang Java, Javascript, HTML og CSS.
+Dette er en implmentasjon av et utviklingsmiljø for eget bruk, i første omgang for utvikling av systemsoftware og fullstack-applikasjoner. Det er ment å kunnes støtte så mange programmeringsspråk og teknologier som en ønsker, men i første omgang Java, Javascript, HTML og CSS.
 
 ## Ordforklaringer
  - cross reference er kryssreferanser i kildekoden, slik og slik metode kaller på sånn og sånn, denne variabelen er referert til her og der, disse tre klassene arver fra denne osv.
@@ -33,7 +33,7 @@ Som overordna mål, være en IDE som fungerer uten noe ekstra extensions eller f
 Ellers stort sett å unngå problemene nevnt over
  - fokus på editering av kildekodefiler.
  - keyboard-drevet (men med menyer på toppen av vinduet der en kan se hvilke keyboard shortcuts som gjelder)
- - kun benytte seg av prosjektfilene, kan starte IDEen fra kommandolinja med ide katalognavn som vil da laste inn hele prosjektet fra scratch uten noe caching.
+ - kun benytte seg av prosjektfilene, kan starte IDEen fra kommandolinja med _ide katalognavn_ som vil da laste inn hele prosjektet fra scratch uten noe caching.
  - evt bruker-spesifikk lagring (åpne filer f.eks) skjer i vanlig .settings katalog for applikasjonen, med referanse til katalogen det gjelder for, litt slik som vi-editoren.
  - ingen indeksering på disk, å scanne nødvendige filer for cross referencing av koden tar bare sekunder for det meste av funksjonalitet (jar-filer er zip-filer så kan finne klassenavn bare ved å lese indeksen i zip-fila, trenger å lese bytekoden bare for enkelte typer refaktorering og dette tar også bare et minutt ca og kan gjøres etter oppstart)
  - lavt minneforbruk
@@ -46,7 +46,7 @@ Ellers stort sett å unngå problemene nevnt over
 
 ## Ikke-målsetninger
  - extensions. IDEen skal støtte det man trenger uten egen installasjonskatalog.
- - støtte for mange forskjellige språk, dette er for eget bruk. Det skal likevel være enkelt å legge til støtte for nye språk.
+ - støtte for mange forskjellige programmeringsspråk, dette er for eget bruk. Det skal likevel være enkelt å legge til støtte for nye språk.
  - er ikke ment å lage noe som andre kan bruke, men lager det som om så var tilfelle.
  - mulighet for å flytte rundt om på del-vinduer i IDEn. Den vil i stedet ha en enkelt praktisk måte å organisere informasjon på i UIet som alle kan kjenne seg igjen i.
 
