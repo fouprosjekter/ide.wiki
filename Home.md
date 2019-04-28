@@ -2,7 +2,7 @@
 
 # Oversikt
 
-Dette er en implmentasjon av et utviklingsmiljø for eget bruk, i første omgang for utvikling av systemsoftware og fullstack-applikasjoner. Det er men å kunnes støtte så mange programmeringsspråk og teknologier som en ønsker, men i føsrste omgang Java, Javascript, HTML og CSS.
+Dette er en implmentasjon av et utviklingsmiljø for eget bruk, i første omgang for utvikling av systemsoftware og fullstack-applikasjoner. Det er ment å kunnes støtte så mange programmeringsspråk og teknologier som en ønsker, men i føsrste omgang Java, Javascript, HTML og CSS.
 
 ## Ordforklaringer
  - cross reference er kryssreferanser i kildekoden, slik og slik metode kaller på sånn og sånn, denne variabelen er referert til her og der, disse tre klassene arver fra denne osv.
