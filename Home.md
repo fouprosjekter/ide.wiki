@@ -96,24 +96,29 @@ For maven og tilsvarende prosjekter lastes byggefilene inn i en modell som har e
 
 Videre så har alle byggesystemer en basis i bunn som er generisk og delt mellom de, de kan uttrykkes som avhengigheter slik de er gjort i make (byggesystemet for C programmer)
 
-``` target : prerequiste1 prerequisite2 prerequisite3 ... prerequisiten
-      kommandolinje for å bygge target```
+```
+target : prerequiste1 prerequisite2 prerequisite3 ... prerequisiten
+      kommandolinje for å bygge target
+```
 
 For å bygge en exe-fil så kan da dette være
 
-``` test.exe : test.c
-   gcc -o test.exe test.c```
+```
+test.exe : test.c
+   gcc -o test.exe test.c
+```
    
 Så kan en skrive make test.exe for å bygge. Enkelt og greit.
 
 Hver prerequisite i en makefil kan også være et target, så om en ville legge til linking som separat steg over så fikk en
 
-> test.o : test.c
->   gcc -c -o test.c
->
-> test.exe : test.o
->   gcc -o test.exe test.o
+```
+test.o : test.c
+   gcc -c -o test.c
 
+test.exe : test.o
+   gcc -o test.exe test.o
+```
 
 Det interne byggesystemet er designet for å generere en datamodell i minne lignende make sin over ut av avhengighetene hentet ut fra byggefilene. Man har dadenne enkle target/prerequisite/action modellen å operere på, i stedet for de noe komplekse byggefilene til maven med flere.
 
