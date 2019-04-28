@@ -60,7 +60,7 @@ Oppstart vil da være:
  1. synkront lese inn fil fra settings-fila og se etter om er noe lagret unna for denne prosjektkatalogen.
  2. synkront lese inn fila som evt. var under editering tidligere.
  3. vise hovedvindu med tabs med alle filnavnene og vise fila som var under editering tidligere.
- 4. asynkront parsing av åpne filer, og generere cross referene indeks for disse i minne.
+ 4. asynkron parsing av åpne filer, og generere cross referene indeks for disse i minne.
  5. asynkront lese inn alle klassenavn fra eksterne biblioteker og legge til i cross reference.
  6. asynkront scanne hele bytekoden i eksterne biblioteker og legge til i cross reference.
 
@@ -92,9 +92,9 @@ En IDE består av flere deler som man kan implementere noenlunde modulært.
 
 Bare for Java eksisterer det mange byggesystemer: maven, gradle, ivy, ant og sikkert flere. Av disse er det maven som er mest brukt så første pri var å støtte dette.
 
-For maven og tilsvarende prosjekter lastes byggefilene inn i en modell med et generisk API for å hente ut informasjon.
+For maven og tilsvarende prosjekter lastes byggefilene inn i en modell som har et generisk API for å hente ut informasjon.
 
-Videre så har alle byggesystemer har en basis i bunn som er generisk og delt mellom de, og kan uttrykkes som avhengigheter slik de er gjort i make (byggesystemet for C programmer)
+Videre så har alle byggesystemer en basis i bunn som er generisk og delt mellom de, de kan uttrykkes som avhengigheter slik de er gjort i make (byggesystemet for C programmer)
 
 > target : prerequiste1 prerequisite2 prerequisite3 ... prerequisiten
 >      kommandolinje for å bygge target
@@ -129,7 +129,7 @@ Ut fra dette kan man kjøre en ganske enkel algoritme for parallelle bygg:
  2. gå gjennom alle targets og sjekk hvert av dem rekursivt om alle prerequisites er bygd, i så fall ta target ut av listen og kjøre action som bygger. Om noen av prerequisites har feilet så markerer man dette target som feilet også.
  3. gjør punktet ovenfor igjen inntil alt som kan bygges er bygd eller feilet, dvs listen over targets som skal bygges er tom.
  
-Koden for dette blir noe mere kompleks enn en vanlig for-løkke siden det skjer asynkront. Litt som for Javascript callbacks til REST-kall så må man kalle på denen byggerutinen igjen når ethvert asynkront kall er ferdig.
+Koden for dette blir noe mere kompleks enn en vanlig for-løkke siden det skjer asynkront. Litt som for Javascript callbacks til REST-kall så må man kalle på denen byggerutinen igjen når ethvert asynkront (subtråd) kall er ferdig.
 Internt benyttes enkle køer for å sende events om når actions eksekvert på subtråder er ferdig tilbake til hovedtråden. Hovedtråden vil så gå gjennom alle targets igjen. Dette bidrar til å holde koden enkel ved at all synkronisering mellom trådene som parallelliserer skjer på køene og ikke i selve algoritmen, sistnevnte kjører kun i hoved-tråden for bygget (som gjerne kunne være samme tråden som UI kjører på).
 
 ## Oppstart
@@ -156,7 +156,7 @@ Her er det flere modeller jeg har jobbet på:
 
 Cross reference er hentet fra kompilator-prosjektet der den benyttes i resolve-fasen. Om en tenker etter så er det samme informasjon som trengs der: hvilke klasser arver fra hvilke, hva som kaller på hva, hvor er variabler definert osv.
 
-Modellen for dette er utelukkende i minne og lagrer det meste et sett av int og long arrays for å spare plass og ungå mye minneallokering. Enkelt fortalt blir hver type (klasse, interface, enum), metodesignatur, medlemssvariabel osv. allokert et sekvensnummer. Dette gjør at en kan stort sett gjøre direkte indeks-oppslag for å finne informasjon, en behøver hashmaps mest for å slå opp tekststrenger som metodenavn. Hashmaps er kjappe de også men direkte indekser gir raskere oppslag.
+Modellen for dette er utelukkende i minne og lagrer det meste i int og long arrays for å spare plass og ungå mye minneallokering. Enkelt fortalt blir hver type (klasse, interface, enum), metodesignatur, medlemssvariabel osv. allokert et sekvensnummer. Dette gjør at en kan stort sett gjøre direkte indeks-oppslag for å finne informasjon, en behøver hashmaps mest for å slå opp tekststrenger som metodenavn. Hashmaps er kjappe de også men direkte indekser gir raskere oppslag.
 Indeksene vil kunne oppdateres etterhvert som en gjør endringer i kildefilene ved å bare allokere nye sekvensnummer (om en legger til en metode eller variabel). Dette kan virke som noe som tar mye minne men for et mellomstort prosjekt burde det kun være noen få MB, ikke noen grunn til å skrive til disk.
 
 VM-prosjektet vil også benytte seg av samme type allokering av sekvensnummer og codemap siden den trengs der også. Dette er noe av grunnen også til at den bruker numeriske sekvensnummer, for å raske oppslag og flere treff i CPU-cachen.
@@ -173,7 +173,6 @@ Begge deler støttes men sistnevnte er mest praktisk siden en ønsker syntax hig
 ## Minnebruk
 
 Minnebruk kan reduseres på flere måter.
-
  - benytte seg av kompilatorens binære parse-tree modell.
  - evt. kun holde i minne parse-treet for fila som en editerer på. Om switcher til en annen fil så kan man re-parse denne raskt nok.
  
