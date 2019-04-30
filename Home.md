@@ -61,8 +61,12 @@ Oppstart vil da være:
  2. synkront lese inn fila som evt. var under editering tidligere.
  3. vise hovedvindu med tabs med alle filnavnene og vise fila som var under editering tidligere.
  4. asynkron parsing av åpne filer, og generere cross referene indeks for disse i minne.
- 5. asynkront lese inn alle klassenavn fra eksterne biblioteker og legge til i cross reference.
- 6. asynkront scanne hele bytekoden i eksterne biblioteker og legge til i cross reference.
+ 5. asynkron innlesing av projektfilene (pom.xml for maven)
+ 6. asynkron innlesing av alle klassenavn fra allerede bygde kildefiler (i target-katalogen som maven bygger i f.eks)
+ 7. asynkron parsing av åpne kildefiler, for syntaks highlighting
+ 8. asynkron start av kompilering for å vise feilmeldinger i "Build issues", bruker her offisielle kompilatoren fra JDKen.
+ 9. asynkront lese inn alle klassenavn fra eksterne biblioteker og legge til i cross reference.
+ 10. asynkront scanne hele bytekoden i eksterne biblioteker og legge til i cross reference.
 
 Alt som skjer asynkront vil knapt merkes for en anvender sjelden avansert cross reference funksjonalitet første minuttet etter IDEen har startet. I så tilfelle kan man bare vise en melding om at "The cross reference is not completely scanned yet so this information may be incomplete"
 
@@ -71,7 +75,7 @@ Alt som skjer asynkront vil knapt merkes for en anvender sjelden avansert cross 
 ## Generelle design-målsetninger
  - native look&feel.
  - SWT for brukergresesnitt men skille denne koden mest mulig ut så kunne porte til Swing eller JavaFX om ønskelig,
- - ikke noe avansert container- eller IoC rammeverk teknologi som f.eks OSGI (Eclipse) eller Spring. Her er det rask kjøring som gjelder og da bruker jeg bare vanlig instansiering av objekter.
+ - ikke noe avansert container- eller IoC rammeverk teknologi som f.eks OSGI (Eclipse) eller Spring. Her er det rask kjøring som gjelder og da bruker en bare vanlig instansiering av objekter.
  - mest mulig kode er uavhengig av språk som editeres slik at enkelt å legge til nye språk, gjennom gode abstraksjoner.
  - generisk byggesystem-motor så enkelt kan støtte flere (maven/gradle/make).
  - maks gjenbruk av kode fra andre prosjekter, spesielt fra kompilatoren.
@@ -120,9 +124,9 @@ test.exe : test.o
    gcc -o test.exe test.o
 ```
 
-Det interne byggesystemet er designet for å generere en datamodell i minne lignende make sin over ut av avhengighetene hentet ut fra byggefilene. Man har dadenne enkle target/prerequisite/action modellen å operere på, i stedet for de noe komplekse byggefilene til maven med flere.
+Det interne byggesystemet er designet for å generere en datamodell i minne lignende make sin over ut av avhengighetene hentet ut fra byggefilene. Man har da denne enkle target/prerequisite/action modellen å operere på, i stedet for de noe komplekse byggefilene til maven med flere.
 
-Så en har da en høynivå modell som tilsvarer f.eks pom-filene i maven, ut fra dette genereres ved bygg avhengighetsmodell som beskrevet over (kan caches men må da gjøre på nytt om en endrer i noen av pom-filene)
+Så en har da en høynivå modell som tilsvarer f.eks pom-filene i maven, ut fra dette genereres ved bygg make-lignende avhengighetsmodell som beskrevet over (kan caches men må da finne avhengighetsmodell igjen om en endrer i noen av pom-filene)
 
 Denne modellen er enkel å parallellisere ut til et antall tråder. For hver action spesifiserer man hva som er constraint
  - CPU-bound - kompilering kildefiler, de er oftest i disk-cache og dette kan parallelliserers ut til antall CPU cores.
@@ -139,7 +143,7 @@ Internt benyttes enkle køer for å sende events om når actions eksekvert på s
 
 ## Oppstart
 
-Oppstarten benytter seg av byggesystemet siden oppstarten også kan uttrykkes som avhengigheter, og byggesystemet allerede implementerer parallellisering. I gamle dager fans det oppstarts-system for operativsystemer som benyttet seg av make for å parallellisere, så dette er ikke en ny tanke. Dagens systemd på Linux som erstatter init-scriptene er også basert på en slik avhengighets-modell men er noe mere avansert på å sjekke status på oppgavene som er startet, må også kunne gjøre shutdown i motsatt rekkefølge osv.
+Oppstarten benytter seg av byggesystemet siden oppstarten også kan uttrykkes som avhengigheter, og byggesystemet allerede implementerer parallellisering. I gamle dager fantes det oppstarts-system for operativsystemer som benyttet seg av make for å parallellisere, så dette er ikke en ny tanke. Dagens systemd på Linux som erstatter init-scriptene er også basert på en slik avhengighets-modell men er noe mere avansert på å sjekke status på oppgavene som er startet, må også kunne gjøre shutdown i motsatt rekkefølge osv.
 
 ## Inkrementell kompilator
 
@@ -152,10 +156,10 @@ Om en velger en fil for editering vil en da sende ResourcePathen for denne til e
 
 ## Tekst editor
 Tekst editoren benytter seg av SWT sin StyledText widget som er samme som Eclipse bruker, denne gir mulighet for å vise farger og font-styles slik som er vanlig i IDEer.
-StyledText gir mulighet for å separerer modellen for teksten som editeres ut av widgeten.
+StyledText gir mulighet for å separere modellen for teksten som editeres ut av widgeten.
 Her er det flere modeller jeg har jobbet på:
  - en enkel som bare lagrer teksten i en String
- - en som er lagd for editering av større filer, denne lagrer alle endringer som diff-er (inntil en lagrer til disk) slik at en ikke behøver flytte store mengder data i minne om det er ei stor fil. Diffene kan også fungere som undo/redo buffer.
+ - en som er lagd for editering av større filer, denne lagrer alle endringer som diff-er (inntil en lagrer til disk) slik at en ikke behøver flytte store mengder data i minne ved editering om det er ei stor fil. Diffene kan også fungere som undo/redo buffer.
  
 ## Cross reference
 
